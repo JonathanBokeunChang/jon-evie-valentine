@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jon + Evie's Love Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Satisfy&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FDF8F3;
+            --cream-dark: #F5EDE4;
+            --rose: #E8B4B8;
+            --rose-gold: #B76E79;
+            --blush: #F7D4D7;
+            --burgundy: #722F37;
+            --gold: #C9A227;
+            --shadow: rgba(114, 47, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2D1F2D 0%, #1A1218 50%, #2D1F2D 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient floating hearts */
+        .ambient-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: floatHeart 15s infinite ease-in-out;
+            color: var(--rose);
+        }
+
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Book container */
+        .book-container {
+            width: 90vw;
+            max-width: 900px;
+            height: 85vh;
+            max-height: 650px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Page styling */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            border-radius: 8px;
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.4),
+                inset 0 0 50px rgba(114, 47, 55, 0.05);
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .page-content {
+            padding: 2.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--rose-gold);
+            opacity: 0.6;
+        }
+
+        .page-image {
+            width: 100%;
+            max-width: 320px;
+            max-height: 50%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow:
+                0 10px 30px var(--shadow),
+                0 0 0 4px var(--cream-dark),
+                0 0 0 5px var(--rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .page-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--burgundy);
+            line-height: 1.8;
+            max-width: 85%;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        .page-text::before {
+            content: '"';
+            font-family: 'Satisfy', cursive;
+            font-size: 2.5rem;
+            color: var(--rose);
+            opacity: 0.5;
+            position: absolute;
+            top: -0.5rem;
+            left: -0.5rem;
+        }
+
+        .page-text::after {
+            content: '"';
+            font-family: 'Satisfy', cursive;
+            font-size: 2.5rem;
+            color: var(--rose);
+            opacity: 0.5;
+        }
+
+        /* Chapter titles */
+        .chapter-title {
+            font-family: 'Satisfy', cursive;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--rose-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Lifecycle page special styling */
+        .lifecycle-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 1rem;
+        }
+
+        .lifecycle-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .lifecycle-grid img:hover {
+            transform: scale(1.15);
+            z-index: 10;
+        }
+
+        .lifecycle-label {
+            font-family: 'Satisfy', cursive;
+            font-size: 0.65rem;
+            color: var(--rose-gold);
+            margin-top: 0.25rem;
+        }
+
+        .lifecycle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Love Collage Page */
+        .collage-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 65%;
+            margin-bottom: 1rem;
+        }
+
+        .collage-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .collage-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(232, 180, 184, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .collage-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(183, 110, 121, 0.4);
+            z-index: 10;
+        }
+
+        .collage-item:nth-child(2):hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .collage-item:nth-child(4):hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Special large item */
+        .collage-item.large {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        /* Polaroid style frame */
+        .collage-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 4px solid var(--cream);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Final page - Valentine question */
+        .final-page {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 100%);
+        }
+
+        .valentine-question {
+            font-family: 'Satisfy', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--burgundy);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(183, 110, 121, 0.2);
+        }
+
+        .valentine-image {
+            width: 100%;
+            max-width: 280px;
+            max-height: 35%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow:
+                0 15px 40px var(--shadow),
+                0 0 0 5px var(--cream),
+                0 0 0 7px var(--rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+            min-height: 100px;
+            min-width: 300px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .yes-button, .no-button {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .yes-button {
+            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--burgundy) 100%);
+            color: var(--cream);
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.4);
+        }
+
+        .yes-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(183, 110, 121, 0.6);
+        }
+
+        .no-button {
+            background: var(--cream-dark);
+            color: var(--burgundy);
+            border: 2px solid var(--rose);
+            position: absolute;
+            right: 0;
+            transition: all 0.15s ease;
+        }
+
+        /* Jovie page */
+        .jovie-page {
+            background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 50%, var(--blush) 100%);
+        }
+
+        .jovie-video {
+            width: 100%;
+            max-width: 350px;
+            max-height: 55%;
+            border-radius: 15px;
+            box-shadow:
+                0 15px 50px rgba(183, 110, 121, 0.4),
+                0 0 0 5px var(--cream),
+                0 0 0 7px var(--rose-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .jovie-title {
+            font-family: 'Satisfy', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--burgundy);
+            margin-bottom: 0.5rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { text-shadow: 0 0 10px var(--rose), 0 0 20px var(--rose), 0 0 30px var(--rose); }
+            50% { text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold), 0 0 60px var(--gold); }
+        }
+
+        .jovie-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--rose-gold);
+            font-style: italic;
+        }
+
+        /* Navigation */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--rose-gold);
+            color: var(--cream);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 200;
+            box-shadow: 0 5px 20px rgba(183, 110, 121, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 8px 30px rgba(183, 110, 121, 0.6);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .prev-button {
+            left: -70px;
+        }
+
+        .next-button {
+            right: -70px;
+        }
+
+        /* Celebration overlay */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(253, 248, 243, 0.97);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .celebration.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .celebration-text {
+            font-family: 'Satisfy', cursive;
+            font-size: clamp(3rem, 10vw, 7rem);
+            color: var(--rose-gold);
+            text-shadow: 3px 3px 6px rgba(183, 110, 121, 0.3);
+            animation: celebratePulse 0.5s ease infinite alternate;
+        }
+
+        .celebration-subtext {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--burgundy);
+            margin-top: 1rem;
+        }
+
+        .celebration-hearts {
+            font-size: 3rem;
+            margin-top: 1.5rem;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes celebratePulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--rose);
+            animation: confettiFall 3s ease-out infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Decorative corner flourishes */
+        .corner-flourish {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.25;
+            color: var(--rose);
+        }
+
+        .corner-flourish.top-left { top: 15px; left: 15px; }
+        .corner-flourish.top-right { top: 15px; right: 15px; transform: scaleX(-1); }
+        .corner-flourish.bottom-left { bottom: 15px; left: 15px; transform: scaleY(-1); }
+        .corner-flourish.bottom-right { bottom: 15px; right: 15px; transform: scale(-1); }
+
+        /* Audio control */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 500;
+            background: var(--burgundy);
+            color: var(--cream);
+            border: 2px solid var(--rose);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .audio-control:hover {
+            background: var(--rose-gold);
+            transform: scale(1.05);
+        }
+
+        /* Progress indicator */
+        .progress {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 500;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--rose);
+            opacity: 0.3;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            opacity: 1;
+            transform: scale(1.3);
+            background: var(--rose-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .book-container {
+                width: 95vw;
+                height: 85vh;
+            }
+
+            .page-content {
+                padding: 1.5rem;
+            }
+
+            .page-image {
+                max-width: 220px;
+                max-height: 45%;
+            }
+
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .prev-button { left: 5px; }
+            .next-button { right: 5px; }
+
+            .lifecycle-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 280px;
+            }
+
+            .lifecycle-item:nth-child(4),
+            .lifecycle-item:nth-child(5) {
+                grid-column: span 1;
+            }
+
+            .collage-container {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                gap: 8px;
+                max-width: 300px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                min-height: 150px;
+            }
+
+            .no-button {
+                position: relative;
+                right: auto;
+            }
+
+            .valentine-image {
+                max-width: 200px;
+            }
+
+            .jovie-video {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient hearts -->
+    <div class="ambient-hearts" id="ambientHearts"></div>
+
+    <!-- Main book -->
+    <div class="book-container">
+        <button class="nav-button prev-button" id="prevBtn" disabled>&#8249;</button>
+        <button class="nav-button next-button" id="nextBtn">&#8250;</button>
+
+        <!-- Page 1 -->
+        <div class="page active" data-page="0">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">Chapter One</h2>
+                <img src="one.jpeg" alt="Evie with George" class="page-image">
+                <p class="page-text">Once upon a time, there was Evie, and I really liked her. She already had George, a mysterious baby from another man.</p>
+                <span class="page-number">1</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page" data-page="1">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <img src="two.jpeg" alt="Pretty Evie" class="page-image">
+                <p class="page-text">She was so pretty! Stunning!</p>
+                <span class="page-number">2</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page" data-page="2">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <img src="three.jpeg" alt="Laughing Evie" class="page-image">
+                <p class="page-text">She made me laugh every time we called, and I made her laugh too! We so happy together.</p>
+                <span class="page-number">3</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page" data-page="3">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <img src="four.jpeg" alt="Evie in sweater" class="page-image">
+                <p class="page-text">She starts to become my baby, and she stole my sweater!</p>
+                <span class="page-number">4</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page" data-page="4">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <img src="five.jpeg" alt="Evie with George" class="page-image">
+                <p class="page-text">Oops! Jon and Evie had too much fun and produced George! They so cute together and they are my babies.</p>
+                <span class="page-number">5</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 6 - Lifecycle -->
+        <div class="page" data-page="5">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">Lifecycle of a Baby</h2>
+                <div class="lifecycle-grid">
+                    <div class="lifecycle-item">
+                        <img src="six.jpeg" alt="Stage 1">
+                        <span class="lifecycle-label">peekaboo</span>
+                    </div>
+                    <div class="lifecycle-item">
+                        <img src="seven.jpeg" alt="Stage 2">
+                        <span class="lifecycle-label">awake</span>
+                    </div>
+                    <div class="lifecycle-item">
+                        <img src="eight.jpeg" alt="Stage 3">
+                        <span class="lifecycle-label">sleepy</span>
+                    </div>
+                    <div class="lifecycle-item">
+                        <img src="nine.jpeg" alt="Stage 4">
+                        <span class="lifecycle-label">winking</span>
+                    </div>
+                    <div class="lifecycle-item">
+                        <img src="ten.jpeg" alt="Stage 5">
+                        <span class="lifecycle-label">pouty</span>
+                    </div>
+                </div>
+                <p class="page-text" style="font-size: 1.1rem; margin-top: 0.5rem;">The many moods of baby</p>
+                <span class="page-number">6</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page" data-page="6">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">Hubby & Wifey</h2>
+                <img src="eleven.jpeg" alt="Jon and Evie together" class="page-image">
+                <p class="page-text">We love each other so much and we are hubby and wifey.</p>
+                <span class="page-number">7</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page" data-page="7">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <img src="twelve.jpeg" alt="Baby wants more" class="page-image">
+                <p class="page-text">Baby wants to make another baby!!!!!</p>
+                <span class="page-number">8</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 9 -->
+        <div class="page" data-page="8">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">And Then...</h2>
+                <img src="thirteen.jpg" alt="Teddy arrives" class="page-image">
+                <p class="page-text">She gets another baby, Teddy!!! What the!!!!!</p>
+                <span class="page-number">9</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 10 - Love Collage -->
+        <div class="page" data-page="9">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">Our Moments Together</h2>
+                <div class="collage-container">
+                    <div class="collage-item">
+                        <img src="IMG_0036.JPG" alt="Us together">
+                    </div>
+                    <div class="collage-item">
+                        <img src="IMG_7562.JPG" alt="Cute selfie">
+                    </div>
+                    <div class="collage-item">
+                        <img src="IMG_7569.JPG" alt="Sweet moment">
+                    </div>
+                    <div class="collage-item">
+                        <img src="IMG_7571.JPG" alt="Night out">
+                    </div>
+                    <div class="collage-item">
+                        <img src="IMG_0188.PNG" alt="FaceTime">
+                    </div>
+                    <div class="collage-item">
+                        <img src="eleven.jpeg" alt="Together">
+                    </div>
+                </div>
+                <p class="page-text" style="font-size: 1.2rem;">Every moment with you is my favorite</p>
+                <span class="page-number">10</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 11 - Valentine Question with Holding Hands -->
+        <div class="page final-page" data-page="10">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="chapter-title">The Big Question</h2>
+                <img src="IMG_0038.jpg" alt="Holding hands" class="valentine-image">
+                <p class="valentine-question">Evie, will you be my Valentine?</p>
+                <div class="button-container" id="buttonContainer">
+                    <button class="yes-button" id="yesBtn">YES!</button>
+                    <button class="no-button" id="noBtn">No</button>
+                </div>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <!-- Page 12 - Don't Forget Jovie! -->
+        <div class="page jovie-page" data-page="11">
+            <div class="page-content">
+                <svg class="corner-flourish top-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish top-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <h2 class="jovie-title">Don't Forget Jovie!</h2>
+                <video class="jovie-video" controls playsinline>
+                    <source src="EB81417D-7AF9-4C60-A7F0-670529A65D5D_raw.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="jovie-subtitle">Our little family</p>
+                <span class="page-number">The End</span>
+                <svg class="corner-flourish bottom-left" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+                <svg class="corner-flourish bottom-right" viewBox="0 0 100 100"><path d="M10,50 Q10,10 50,10 Q30,30 30,50 Q30,30 10,50" fill="currentColor"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="progress" id="progress"></div>
+
+    <!-- Celebration overlay -->
+    <div class="celebration" id="celebration">
+        <p class="celebration-text">YAY!!!</p>
+        <p class="celebration-subtext">I love you, Evie! Happy Valentine's Day!</p>
+        <p class="celebration-hearts">&#10084;&#10084;&#10084;</p>
+    </div>
+
+    <!-- Audio control -->
+    <button class="audio-control" id="audioControl">
+        <span id="audioIcon">&#9835;</span>
+        <span id="audioText">Play Iris</span>
+    </button>
+
+    <!-- Background music - Iris -->
+    <audio id="bgMusic" loop>
+        <source src="the_goo_goo_dolls_-_iri_(mp3.pm).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Elements
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const buttonContainer = document.getElementById('buttonContainer');
+        const celebration = document.getElementById('celebration');
+        const audioControl = document.getElementById('audioControl');
+        const audioIcon = document.getElementById('audioIcon');
+        const audioText = document.getElementById('audioText');
+        const bgMusic = document.getElementById('bgMusic');
+        const ambientHearts = document.getElementById('ambientHearts');
+        const progressContainer = document.getElementById('progress');
+
+        let currentPage = 0;
+        const totalPages = pages.length;
+        let isPlaying = false;
+
+        // Create ambient hearts
+        function createAmbientHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'ambient-heart';
+                heart.innerHTML = '&#10084;';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                ambientHearts.appendChild(heart);
+            }
+        }
+
+        // Create progress dots
+        function createProgressDots() {
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToPage(i));
+                progressContainer.appendChild(dot);
+            }
+        }
+
+        createAmbientHearts();
+        createProgressDots();
+
+        // Page navigation
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+            });
+
+            // Update progress dots
+            document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentPage);
+            });
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+        }
+
+        function goToPage(pageIndex) {
+            currentPage = pageIndex;
+            updatePages();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updatePages();
+            }
+        });
+
+        // Runaway NO button
+        noBtn.addEventListener('mouseover', () => {
+            const maxX = 200;
+            const maxY = 100;
+
+            const randomX = (Math.random() - 0.5) * maxX * 2;
+            const randomY = (Math.random() - 0.5) * maxY * 2;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        noBtn.addEventListener('click', () => {
+            const randomX = (Math.random() - 0.5) * 400;
+            const randomY = (Math.random() - 0.5) * 300;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // YES button celebration
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('show');
+            createConfetti();
+            // Auto advance to Jovie page after 3 seconds
+            setTimeout(() => {
+                celebration.classList.remove('show');
+                currentPage = totalPages - 1;
+                updatePages();
+            }, 4000);
+        });
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#E8B4B8', '#B76E79', '#722F37', '#C9A227', '#F7D4D7'];
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+                if (Math.random() > 0.5) {
+                    confetti.innerHTML = '&#10084;';
+                    confetti.style.background = 'transparent';
+                    confetti.style.fontSize = (15 + Math.random() * 20) + 'px';
+                    confetti.style.width = 'auto';
+                    confetti.style.height = 'auto';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                celebration.appendChild(confetti);
+            }
+        }
+
+        // Audio control
+        audioControl.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                audioIcon.innerHTML = '&#9835;';
+                audioText.textContent = 'Play Iris';
+            } else {
+                bgMusic.play().catch(e => console.log('Audio play failed:', e));
+                audioIcon.innerHTML = '&#10074;&#10074;';
+                audioText.textContent = 'Pause';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentPage < totalPages - 1) {
+                currentPage++;
+                updatePages();
+            } else if (e.key === 'ArrowLeft' && currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        });
+    </script>
+</body>
+</html>
